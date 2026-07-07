@@ -18,6 +18,12 @@
       "name": "demo2",
       "email": "xyz@gmail.com",
       "image": "https://www.w3schools.com/bootstrap5/img_avatar3.png"
+    },
+    {
+      "id": "di39I12q9Rc",
+      "name": "virat",
+      "email": "xyz@gmail.com",
+      "image": "https://www.bing.com/th/id/OIP.wCj0l3i2Q-jpxpqsm9AbgAHaHa?w=193&h=193&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=ImgAns&rm=2"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
