@@ -9,8 +9,6 @@ function AdminRoute({ children }) {
   if (user?.publicMetadata?.role !== "admin") {
     return <Navigate to="/" />;
     
-
-
   }
 
   return children;

@@ -70,7 +70,7 @@ const Sidebar = () => {
                 </div>  
                 {/* Content */}
                 {/* <Dashboard /> */}
-                <div className='p-7'>
+                <d  iv className='p-7'>
                     <Outlet />
                 </div>
 
