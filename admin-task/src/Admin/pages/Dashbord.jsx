@@ -6,15 +6,26 @@ import toast from 'react-hot-toast';
 import PageTitle from '../components/PageTitle';
 const API = 'http://localhost:3000';
 export default function Dashbord() {
+
+
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+
     useEffect(() => {
-        axios
-            .get(`${API}/user`)
-            .then((r) => setUsers(r.data))
-            .catch(() => toast.error('Could not load users'))
-            .finally(() => setLoading(false));
+        const loadUsers = async () => {
+            try {
+                const response = await axios.get(`${API}/user`);
+                setUsers(response.data);
+            } catch {
+                toast.error('Could not load users');
+            }
+
+            setLoading(false);
+        };
+
+        loadUsers();
     }, []);
+
     const stats = [
         {
             label: 'Total users',

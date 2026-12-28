@@ -4,7 +4,10 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { ShieldCheck, Mail, LockKeyhole, ArrowRight } from 'lucide-react';
 const API = 'http://localhost:3000';
+
+
 export default function Adminlogin() {
+    
     const [form, setForm] = useState({ email: 'admin@gmail.com', password: '1234' });
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
@@ -14,11 +17,14 @@ export default function Adminlogin() {
         if (!form.email || !form.password) return toast.error('Please enter email and password');
         try {
             setLoading(true);
-            const { data } = await axios.get(`${API}/admin?email=${encodeURIComponent(form.email)}`);
-            if (!data.length) return toast.error('Admin email not found');
-            if (String(data[0].password) !== form.password) return toast.error('Incorrect password');
-            sessionStorage.setItem('s_aid', data[0].id);
-            sessionStorage.setItem('s_email', data[0].email);
+            const { data } = await axios.get(`${API}/admin`);
+            const admin = data.find((item) => item.email === form.email);
+
+            if (!admin) return toast.error('Admin email not found');
+            if (String(admin.password) !== form.password) return toast.error('Incorrect password');
+
+            sessionStorage.setItem('s_aid', admin.id);
+            sessionStorage.setItem('s_email', admin.email);
             toast.success('Login successful');
             navigate('/dashboard');
         } catch {
@@ -78,7 +84,7 @@ export default function Adminlogin() {
                         <label className="block">
                             <span className="mb-2 block text-sm font-semibold text-slate-700">Email address</span>
                             <div className="relative">
-                                <Mail className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" size={18} />
+                                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                 <input
                                     className="field pl-11"
                                     type="email"
@@ -93,7 +99,7 @@ export default function Adminlogin() {
                         <label className="block">
                             <span className="mb-2 block text-sm font-semibold text-slate-700">Password</span>
                             <div className="relative">
-                                <LockKeyhole className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" size={18} />
+                                <LockKeyhole className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                 <input
                                     className="field pl-11"
                                     type="password"
