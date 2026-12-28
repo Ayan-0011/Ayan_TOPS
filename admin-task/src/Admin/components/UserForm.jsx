@@ -34,7 +34,7 @@ export default function UserForm({
                         Full name <b className="text-rose-500">*</b>
                     </span>
                     <div className="relative">
-                        <UserRound size={17} className="absolute left-3.5 top-3.5 text-slate-400" />
+                        <UserRound size={17} className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" />
                         <input
                             autoFocus
                             className="field pl-10"
@@ -51,7 +51,7 @@ export default function UserForm({
                         Email address <b className="text-rose-500">*</b>
                     </span>
                     <div className="relative">
-                        <Mail size={17} className="absolute left-3.5 top-3.5 text-slate-400" />
+                        <Mail size={17} className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" />
                         <input
                             className="field pl-10"
                             type="email"
@@ -68,7 +68,7 @@ export default function UserForm({
                         Profile image URL <span className="font-normal text-slate-400">(optional)</span>
                     </span>
                     <div className="relative">
-                        <ImagePlus size={17} className="absolute left-3.5 top-3.5 text-slate-400" />
+                        <ImagePlus size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input
                             className="field pl-10"
                             type="url"

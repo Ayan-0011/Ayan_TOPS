@@ -78,7 +78,7 @@ export default function Adminlogin() {
                         <label className="block">
                             <span className="mb-2 block text-sm font-semibold text-slate-700">Email address</span>
                             <div className="relative">
-                                <Mail className="absolute left-3.5 top-3.5 text-slate-400" size={18} />
+                                <Mail className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" size={18} />
                                 <input
                                     className="field pl-11"
                                     type="email"
@@ -93,7 +93,7 @@ export default function Adminlogin() {
                         <label className="block">
                             <span className="mb-2 block text-sm font-semibold text-slate-700">Password</span>
                             <div className="relative">
-                                <LockKeyhole className="absolute left-3.5 top-3.5 text-slate-400" size={18} />
+                                <LockKeyhole className="absolute left-3.5 top-[22px] -translate-y-1/2 text-slate-400" size={18} />
                                 <input
                                     className="field pl-11"
                                     type="password"

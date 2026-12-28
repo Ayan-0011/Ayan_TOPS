@@ -128,7 +128,7 @@ export default function Manage_user() {
                     </div>
                     <div className="flex gap-2">
                         <div className="relative min-w-0 flex-1 sm:w-64">
-                            <Search size={16} className="absolute left-3 top-3 text-slate-400" />
+                            <Search size={16} className="absolute left-3 top-[20px] -translate-y-1/2 text-slate-400" />
                             <input
                                 className="field py-2.5 pl-9 text-sm"
                                 value={query}
